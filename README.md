@@ -1,12 +1,58 @@
 # OpportunityOS
 
-OpportunityOS is an AI product opportunity discovery MVP. It follows the supplied V1.0 technical design and ships a runnable local loop:
+> Evidence-grounded product opportunity discovery and supply-chain decision Agent.
+
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+![Next.js](https://img.shields.io/badge/Next.js-15-black)
+![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688)
+![GOAI 2026](https://img.shields.io/badge/GOAI%202026-Boundless%20Agents-5b5bd6)
+
+OpportunityOS turns fragmented market trends, patents, competitor listings,
+customer pain points and supplier evidence into traceable product opportunity
+reports. It is designed for product managers, cross-border commerce teams and
+small manufacturers performing new-product research.
+
+The project is entering the **GOAI 2026 Boundless Agents / AI + Industrial
+Manufacturing** track. See the [competition submission](docs/GOAI_SUBMISSION.md),
+[3-minute demo guide](docs/DEMO_GUIDE.md), and
+[architecture](docs/ARCHITECTURE.md).
+
+## Why OpportunityOS
+
+Traditional product research requires repeated searching and manual comparison
+across search engines, marketplaces, patent databases, user communities and
+supplier platforms. A generic chatbot can produce fluent prose but cannot prove
+that its market facts are current.
+
+OpportunityOS uses a five-stage Agent workflow constrained by collected
+evidence. Every report distinguishes collected sources, guarded or empty
+sources, confidence gaps and decisions that still require human validation.
+
+## Verifiable workflow
 
 1. Enter a product keyword.
 2. Register or sign in to an isolated workspace.
 3. Create a search task within the account quota.
-4. Run the analysis task in the API background worker while the frontend polls task progress.
-5. View a private product opportunity detail page and report center.
+4. Follow real collection stages for trends, patents, competitors, reviews and suppliers.
+5. Run market, patent and commercial-evidence specialists, followed by innovation and scoring/report Agents.
+6. Inspect direct evidence links, data quality and explicit risk boundaries.
+7. Save, refresh and export the final report as Markdown, PDF, Word or Excel.
+
+```mermaid
+flowchart LR
+    I["Product keyword"] --> C["Evidence collection"]
+    C --> A["Specialist Agents"]
+    A --> N["Innovation Agent"]
+    N --> S["Scoring and report Agent"]
+    S --> R["Traceable opportunity report"]
+    R --> E["PDF / Word / Excel / Markdown"]
+```
+
+### Recommended demo
+
+Use `pet water fountain`, industry `Consumer Product`, target market
+`United States`, and language `zh-CN`. The complete judging path is documented
+in [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md).
 
 ## Stack
 
@@ -189,3 +235,17 @@ Existing reports can be refreshed from the stored real evidence without rerunnin
 - Add local model provider adapters after managed OpenAI-compatible routing.
 - Replace full-state refreshes with endpoint-specific repository queries as data volume grows.
 - Add report-side source gap remediation actions for sources that need credentials or paid API access.
+
+## Responsible use
+
+OpportunityOS provides product-research assistance. Patent signals are not a
+legal opinion, opportunity scores are not investment advice, and estimated
+signals are not a promise of demand or revenue. Operators are responsible for
+data authorization, external-source terms and human review before commercial
+decisions. See [SECURITY.md](SECURITY.md).
+
+## License
+
+The repository's original code and documentation are licensed under
+[Apache-2.0](LICENSE). External models, APIs, websites and collected evidence
+remain subject to their respective licenses and terms.

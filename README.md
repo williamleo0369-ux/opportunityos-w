@@ -7,6 +7,10 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-Python-009688)
 ![GOAI 2026](https://img.shields.io/badge/GOAI%202026-Boundless%20Agents-5b5bd6)
 
+**[Open the live demo](https://opportunity-osweb-production.up.railway.app/)** ·
+[Judging walkthrough](docs/DEMO_GUIDE.md) ·
+[GOAI submission](docs/GOAI_SUBMISSION.md)
+
 OpportunityOS turns fragmented market trends, patents, competitor listings,
 customer pain points and supplier evidence into traceable product opportunity
 reports. It is designed for product managers, cross-border commerce teams and
@@ -52,7 +56,8 @@ flowchart LR
 
 Use `pet water fountain`, industry `Consumer Product`, target market
 `United States`, and language `zh-CN`. The complete judging path is documented
-in [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md).
+in [docs/DEMO_GUIDE.md](docs/DEMO_GUIDE.md). The public deployment supports
+self-service account creation and runs without requiring browser-side API keys.
 
 ## Stack
 

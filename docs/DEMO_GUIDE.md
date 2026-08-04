@@ -1,5 +1,7 @@
 # OpportunityOS 演示指南
 
+公开地址：<https://opportunity-osweb-production.up.railway.app/>
+
 ## 推荐演示任务
 
 - 关键词：`pet water fountain`

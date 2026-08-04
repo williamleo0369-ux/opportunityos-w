@@ -7,6 +7,7 @@ import threading
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from time import perf_counter
 from typing import Any, Iterator
 from urllib.parse import urlsplit, urlunsplit
 
@@ -88,6 +89,28 @@ def safe_database_url() -> str:
     port = f":{parts.port}" if parts.port else ""
     username = f"{parts.username}@" if parts.username else ""
     return urlunsplit((parts.scheme, f"{username}{hostname}{port}", parts.path, parts.query, parts.fragment))
+
+
+def database_healthcheck() -> dict[str, Any]:
+    """Run a lightweight, read-only query for readiness probes."""
+    started_at = perf_counter()
+    try:
+        with connect() as connection:
+            cursor = connection.cursor()
+            cursor.execute("SELECT 1")
+            cursor.fetchone()
+        return {
+            "status": "ok",
+            "backend": database_backend(),
+            "latency_ms": round((perf_counter() - started_at) * 1000, 2),
+        }
+    except Exception as exc:
+        return {
+            "status": "error",
+            "backend": database_backend(),
+            "latency_ms": round((perf_counter() - started_at) * 1000, 2),
+            "error": type(exc).__name__,
+        }
 
 
 @contextmanager

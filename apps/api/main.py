@@ -46,6 +46,7 @@ from app.services.database_store import (
     QuotaExceededError,
     append_api_log,
     create_user_payload,
+    database_healthcheck,
     delete_saved_payload,
     delete_supplier_catalog_payloads,
     load_agent_run_billing,
@@ -844,6 +845,26 @@ def stop_source_health_scheduler() -> None:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/ready")
+def readiness(response: Response) -> dict[str, object]:
+    database = database_healthcheck()
+    queue = celery_worker_snapshot()
+    queue_ready = TASK_QUEUE_MODE != "celery" or int(queue["count"]) > 0
+    ready = database["status"] == "ok" and queue_ready
+    if not ready:
+        response.status_code = 503
+    return {
+        "status": "ready" if ready else "not_ready",
+        "database": database,
+        "queue": {
+            "mode": TASK_QUEUE_MODE,
+            "status": "ok" if queue_ready else "error",
+            "worker_count": int(queue["count"]),
+            "workers": queue["workers"],
+        },
+    }
 
 
 @app.post("/api/auth/register", response_model=AuthResponse)

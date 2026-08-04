@@ -4,6 +4,10 @@
 
 OpportunityOS——真实证据驱动的产品机会发现与供应链决策 Agent
 
+## 在线体验
+
+<https://opportunity-osweb-production.up.railway.app/>
+
 ## 参赛定位
 
 - 赛道：无界应用（Boundless Agents）
